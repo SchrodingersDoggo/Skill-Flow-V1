@@ -39,9 +39,9 @@ const userSchema = new mongoose.Schema({
         type:String,
         default:""
     },
-    appliedtoJObs:{
-        type:mongoose.Schema.Types.ObjectId,
-    }
+    // appliedtoJObs:{
+    //     type:mongoose.Schema.Types.ObjectId,
+    // }
 },{timestamps:true});
 
 export const User = mongoose.model("User", userSchema);

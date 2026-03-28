@@ -119,7 +119,7 @@ export function Header() {
                   </div>
 
                   <div className="p-1.5">
-                    <DropdownMenuItem className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.8125rem] font-medium text-white/60 transition-colors focus:bg-white/6 focus:text-white/90">
+                    <DropdownMenuItem onClick={()=> navigate("/profile")} className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.8125rem] font-medium text-white/60 transition-colors focus:bg-white/6 focus:text-white/90">
                       <User size={14} className="text-white/30" /> Profile
                     </DropdownMenuItem>
                     <DropdownMenuItem className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.8125rem] font-medium text-white/60 transition-colors focus:bg-white/6 focus:text-white/90">

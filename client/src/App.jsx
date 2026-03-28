@@ -6,6 +6,8 @@ import { Header } from "./components/Header";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import MainLayout from "./layout/MainLayout";
 import ProtectedRoute from "./components/protectedRoutes";
+import { ProfilePage } from "./components/profilePage";
+import { EditProfilePage } from "./pages/EditProfilePage";
 const appRouter= createBrowserRouter([
   {
     path:"/",
@@ -22,6 +24,22 @@ const appRouter= createBrowserRouter([
       {
         path:"authenticate",
         element: <AuthPage/>
+      },
+      {
+        path: "profile",
+        element: (
+          <ProtectedRoute>
+            <ProfilePage/>
+          </ProtectedRoute>
+        )
+      },
+      {
+        path:"profile/edit",
+        element:(
+          <ProtectedRoute>
+            <EditProfilePage/>
+          </ProtectedRoute>
+        )
       }
     ]
   }

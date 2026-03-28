@@ -123,3 +123,66 @@ export const getProfile = async (req, res)=>{
         })
     }
 }
+
+export const editProfile = async (req, res)=>{
+    try{
+        const userId = req.id;
+        if(!userId){
+            return res.status(401).json({success:false, message:"Unauthorized"});
+        }
+
+        const Allowed_field=["name","description","qualification","EmploymentStatus"];
+        const Blocked_field=["role","verified","email","password","_id","__v"];
+        
+        for(const field of Blocked_field){
+            if(req.body[field]!==undefined){
+                return res.status(403).json({
+                    success:false,
+                    message:`Field "${field}" cannot be modified`,
+                })
+            }
+        }
+
+        const updates={};
+        for(const field of Allowed_field){
+            if(req.body[field]!==undefined){
+                updates[field] = typeof req.body[field]==="string"? req.body[field].trim():req.body[field];
+            }
+        }
+        
+
+        if(Object.keys(updates).length===0){
+            return res.status(400).json({
+                success:false,
+                message:"No field provided for update"
+            })
+        }
+        
+        const user = await User.findByIdAndUpdate(
+            userId,
+            {$set:updates},
+            {
+                returnDocument: 'after',
+                select:"-password"
+            }
+        );
+
+        if(!user){
+            return res.status(404).json({
+                success:false,
+                message:"User not found"
+            })
+        }
+
+        return res.status(200).json({
+            success:true,
+            message:"Profile updated successfully",
+            user
+        })
+    }catch(err){
+        return res.status(500).json({
+            success:false,
+            message:"failed to update profile"
+        })
+    }
+}
